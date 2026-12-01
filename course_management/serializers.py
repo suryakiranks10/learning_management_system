@@ -8,6 +8,7 @@ from module_management.serializers import ModuleSerializer
 from lesson_management.models import Lesson
 from django.db.models import Sum
 
+from review_management.models import Review
 class CourseSerializer(serializers.ModelSerializer):
 
 
@@ -16,6 +17,7 @@ class CourseSerializer(serializers.ModelSerializer):
     modules = serializers.SerializerMethodField(read_only=True)
 
     total_duration = serializers.SerializerMethodField(read_only=True)
+
 
     class Meta:
 

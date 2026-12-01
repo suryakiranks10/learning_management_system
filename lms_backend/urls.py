@@ -38,6 +38,10 @@ from lesson_management.views import LessonRetrieveUpdateDeleteView
 from enroll_management.views import EnrollmentListView
 from enroll_management.views import EnrollmentCreateView
 
+from review_management.views import ReviewListCreateView
+from review_management.views import ReviewRetrieveUpdateDeleteView
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -69,4 +73,8 @@ urlpatterns = [
     #enrollment
     path("enrollments/",EnrollmentListView.as_view()),
     path("course/<int:pk>/enrollment/",EnrollmentCreateView.as_view()),
+
+    #review
+    path("course/<int:pk>/review/",ReviewListCreateView.as_view()),
+    path("review/<int:pk>/",ReviewRetrieveUpdateDeleteView.as_view()),
 ]

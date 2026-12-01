@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "module_management",
     "lesson_management",
     "enroll_management",
+    "review_management",
 ]
 
 MIDDLEWARE = [
