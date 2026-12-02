@@ -69,3 +69,21 @@ def create_student_profile(sender,instance,created,**kwargs):
 post_save.connect(create_tariner_profile,sender=User)
 
 post_save.connect(create_student_profile,sender=User)
+
+
+from django.core.mail import send_mail
+
+def send_mail_invitation(sender,instance,created,**kwargs):
+
+    if created and instance.role == "student":
+
+        send_mail(
+            "lms account creation invitation",
+            "you have successfully created an account",
+            "suryakiranff2@gmail.com",
+            #whose email the code should go give down
+            [""]
+        )
+        
+
+post_save.connect(send_mail_invitation,sender=User)
